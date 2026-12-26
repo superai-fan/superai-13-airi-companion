@@ -1,0 +1,3 @@
+Powered by Project AIRI (https://github.com/moeru-ai/airi)
+Licensed under the MIT License — Copyright (c) 2024-PRESENT Neko Ayaka.
+Desktop Studio UI & Bridge Layer © SuperAI Studio.

@@ -1,0 +1,28 @@
+{
+  "id": "superai-13",
+  "slug": "airi-companion",
+  "name_en": "SuperAI Airi Companion",
+  "name_zh": "SuperAI 二次元桌宠",
+  "version": "1.0.0",
+  "category": "audio-3d",
+  "execution_mode": "local_bridge",
+  "compat": [
+    "superai",
+    "dsh"
+  ],
+  "license": "MIT",
+  "intent_tags": [
+    "companion",
+    "voice",
+    "desktop",
+    "3d",
+    "character",
+    "桌宠",
+    "语音交互",
+    "虚拟陪伴"
+  ],
+  "summary_en": "Interactive desktop AI character companion with real-time voice dialogue, Live2D/VRM expressions, and lightweight assistant triggers.",
+  "summary_zh": "支持实时语音对话与 Live2D/VRM 表情联动的桌面虚拟助手，提供轻量化效率提醒与陪伴。",
+  "homepage": "https://superai.fan/plugins/airi-companion",
+  "zero_trust_verified": true
+}

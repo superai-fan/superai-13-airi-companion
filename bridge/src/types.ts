@@ -1,0 +1,8 @@
+export type CompanionEmotion = 'neutral' | 'happy' | 'shy' | 'excited' | 'thinking' | 'sleepy'
+export type JobStage = 'queued' | 'asr' | 'llm' | 'expression' | 'tts' | 'completed' | 'failed'
+export interface CompanionJobRequest { personaId: string; userText: string; emotionOverride?: CompanionEmotion; enableVoiceOutput: boolean; screenContextNote?: string }
+export interface CompanionJobEvent { jobId: string; stage: JobStage; progress: number; emotion?: CompanionEmotion; replyChunk?: string; log?: string }
+export interface Preset { id: string; name: string; tagline?: string; avatarFormat?: 'live2d' | 'vrm' | 'canvas_demo'; modelPath?: string; systemPrompt?: string; voiceId?: string; speechRate?: number; vadThreshold?: number; defaultEmotion?: CompanionEmotion }
+export interface Job extends CompanionJobRequest { id: string; status: 'queued' | 'running' | 'completed' | 'failed' | 'cancelled'; progress: number; createdAt: string; updatedAt: string; reply?: string; emotion?: CompanionEmotion; error?: string }
+export function isEmotion(value: unknown): value is CompanionEmotion { return typeof value === 'string' && ['neutral','happy','shy','excited','thinking','sleepy'].includes(value) }
+export function isJobRequest(value: unknown): value is CompanionJobRequest { if (!value || typeof value !== 'object') return false; const v = value as Record<string, unknown>; return typeof v.personaId === 'string' && v.personaId.trim() !== '' && typeof v.userText === 'string' && v.userText.trim() !== '' && typeof v.enableVoiceOutput === 'boolean' && (v.emotionOverride === undefined || isEmotion(v.emotionOverride)) && (v.screenContextNote === undefined || typeof v.screenContextNote === 'string') }
